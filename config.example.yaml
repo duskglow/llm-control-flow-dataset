@@ -1,0 +1,64 @@
+# Example configuration for axis_scout.
+# Any value here can be overridden via CLI flags.
+
+# Target model & layer
+model: "Qwen/Qwen2.5-0.5B"
+layer: null                    # null = auto-select ~50% depth (num_hidden_layers // 2)
+device: "auto"                 # auto | cuda | mps | cpu
+dtype: "auto"                  # auto | float16 | bfloat16 | float32
+
+# Corpus input & sampling
+corpus: "./data/corpus.jsonl"  # JSONL file, TXT file, or directory of TXT/MD/JSONL files
+text_field: "text"             # Primary JSONL field name (also checks content/paragraph/body)
+max_chunks: 3000               # Number of paragraphs/chunks to sample (~2,000-5,000 recommended)
+min_chunk_chars: 80
+max_chunk_chars: 1800
+max_seq_len: 512
+batch_size: 8
+tokens_per_doc: 16             # Subsampled non-trivial token positions per chunk
+token_strategy: "non_trivial"  # non_trivial | clause_final | all
+save_parquet: false            # Also write metadata.parquet if pyarrow is installed
+
+# Decomposition (Stage 2)
+method: "sae"                  # sae | svd
+sae_expansion: 4               # 4x to 8x hidden dimension
+sae_l1_coeff: 0.001
+sae_topk: null                 # Optional integer (e.g. 32) for Top-K SAE
+sae_tied: false                # Tie decoder weights to encoder transpose
+sae_epochs: 10
+sae_batch_size: 1024
+sae_lr: 0.001
+min_firing_rate: 0.001         # 0.1% minimum firing rate (drop dead latents)
+max_firing_rate: 0.40          # 40% maximum firing rate (drop saturated latents)
+svd_components: 256            # Top-K principal components in SVD mode
+
+# Structural-noise filter thresholds
+pos_corr_threshold: 0.60       # |r| with absolute token position
+whitespace_dom_threshold: 0.50
+punct_dom_threshold: 0.50
+non_alnum_dom_threshold: 0.60
+token_identity_threshold: 0.50
+
+# Local OpenAI-compatible LLM endpoint (Stages 3 & 4)
+api_base: "http://localhost:8080/v1"
+api_model: "local-model"
+api_key: "EMPTY"
+api_timeout: 120.0
+api_max_retries: 3
+api_temperature: 0.0
+api_max_tokens: 2048           # High enough for reasoning/thinking models without truncating JSON
+api_disable_thinking: false    # Set true for Qwen3/vLLM/llama.cpp to disable thinking tokens
+api_reasoning_effort: null     # Optional: none | low | medium | high (for servers supporting it)
+api_json_mode: false           # Set true to send response_format={"type": "json_object"}
+
+# Labeling, verification & triage
+max_axes: null                 # Set e.g. 20 for a quick dry-run before full sweep
+verify_threshold: 0.75         # Minimum Half B balanced accuracy for verified axes
+min_coherence_score: 2.0       # Minimum coherence score for flagged_unnameable.jsonl
+min_kurtosis: 3.0              # Minimum excess kurtosis for high-coherence unnameables
+min_unique_docs_top30: 5       # Minimum unique documents in top-30 examples
+
+# General
+out_dir: "./out"
+seed: 42
+force: false

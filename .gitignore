@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python build & cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local config with endpoints or keys (keep config.example.yaml tracked)
+config.yaml
+.env
+.env.*
+
+# Large generated pipeline outputs & corpora (sanitized shareable artifacts live in data/)
+out/
+corpus_sample.jsonl
+*.sqlite
+*.sqlite3
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.parquet
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

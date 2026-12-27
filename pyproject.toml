@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axis-scout"
+version = "0.1.0"
+description = "Unsupervised discovery and split-half verified auto-interpretation of latent axes in LLM residual streams"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.40.0",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "httpx>=0.25.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14.0.0"]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+axis_scout = "axis_scout.cli:main"
+axis-scout = "axis_scout.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
